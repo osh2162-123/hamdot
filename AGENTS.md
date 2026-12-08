@@ -5,8 +5,10 @@
 ## 작업과 배포
 
 - GitHub Pages로 배포하며 main에 push하면 바로 공개됩니다.
-- 작업은 dev에서 합니다. main 반영·태그·push는 사용자 확인 뒤 계획 담당이 수행합니다.
-- 계획 담당 Claude와 작업 담당 Codex는 handoff 형식의 `작업지시_N차.md`와 `보고_N차.md`, Paseo로 주고받습니다.
+- 작업마다 새 브랜치를 만들어 그 브랜치에서 합니다(예: `update/v1.8-candidates`). dev나 main에서 바로 작업하지 않습니다. 브랜치 생성, 커밋, main 반영, 태그, push는 사용자 확인 뒤 계획 담당이 수행합니다.
+- 계획 담당 Claude, 실행 담당 Codex(GPT-6.1-Sol), 검수 담당 Codex(GPT-6.2-Astra)는 handoff 형식의 `작업지시_N차.md`, `보고_N차.md`, `검수_N차.md`와 Paseo로 주고받습니다.
+- 계획 담당은 에이전트에게 일을 맡길 때 자동 승인 모드를 줍니다(Codex는 `auto-review`, Claude는 `auto`). 전체 권한(full-access, bypass)은 쓰지 않습니다.
+- 끝난 차수의 작업지시·보고·검수 문서와 배포가 끝난 계획 문서는 지웁니다. 기록은 git 커밋과 CHANGELOG에 남깁니다.
 - 작업 담당은 sandbox 제한에 따라 .git에 쓰는 git 명령을 실행하지 않습니다. status, diff, log 등 읽기 명령을 사용합니다.
 - 작업 전 범위를 설명하고, 지시된 범위에서 수정합니다. 모호한 부분은 보고서의 질문에 적습니다.
 - 사용자에게 보이는 변경은 지시 범위에 따라 CHANGELOG에 기록합니다.
